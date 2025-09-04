@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ansible Website</title>
+<style>
+  /* ===== Theme ===== */
+  :root {
+    --bg: #f9fafb;
+    --primary: #e63946;
+    --dark: #1d3557;
+    --text: #333;
+    --muted: #555;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --shadow: 0 4px 12px rgba(0,0,0,.08);
+  }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* ===== Header ===== */
+  header {
+    background: var(--dark);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  header h1 { margin: 0; font-size: 1.5rem; }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 600;
+  }
+  nav a:hover { color: var(--primary); }
+
+  /* ===== Hero ===== */
+  .hero {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: linear-gradient(135deg, #f1f5f9, #fff);
+  }
+  .hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto 2rem;
+  }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+  }
+  .btn:hover { background: #d62828; }
+
+  /* ===== Sections ===== */
+  section {
+    padding: 3rem 1.5rem;
+    max-width: 1000px;
+    margin: auto;
+  }
+  h3 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    color: var(--dark);
+  }
+  .card {
+    background: var(--card);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.2rem;
+    border: 1px solid var(--border);
+  }
+  .card h4 { margin-top: 0; color: var(--primary); }
+
+  /* ===== Footer ===== */
+  footer {
+    background: var(--dark);
+    color: #bbb;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 3rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ansible</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#examples">Examples</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Automate Everything with Ansible</h2>
+  <p>Ansible is an open-source automation tool for IT tasks such as configuration management,
+  application deployment, and orchestration—all with simple YAML playbooks.</p>
+  <a href="#examples" class="btn">Get Started</a>
+</section>
+
+<section id="about">
+  <h3>About Ansible</h3>
+  <div class="card">
+    <p>Ansible works over SSH, requires no agents, and uses a simple, human-readable language (YAML). It’s widely used in DevOps to automate repetitive tasks and ensure consistency.</p>
+  </div>
+</section>
+
+<section id="features">
+  <h3>Key Features</h3>
+  <div class="card">
+    <h4>Agentless</h4>
+    <p>Run tasks directly on remote hosts over SSH, no extra software needed.</p>
+  </div>
+  <div class="card">
+    <h4>Idempotent</h4>
+    <p>Playbooks ensure your infrastructure always ends in the desired state, no matter how many times you run them.</p>
+  </div>
+  <div class="card">
+    <h4>Powerful Modules</h4>
+    <p>Use hundreds of built-in modules for package management, services, files, cloud provisioning, and more.</p>
+  </div>
+</section>
+
+<section id="examples">
+  <h3>Example Playbook</h3>
+  <div class="card">
+    <pre>
+<code>---
+- name: Install Apache and deploy page
+  hosts: web
+  become: yes
+  tasks:
+    - name: Install Apache
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+
+    - name: Copy index.html
+      copy:
+        src: index.html
+        dest: /var/www/html/index.html
+        mode: '0644'
+</code>
+    </pre>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Ansible Demo Site • Built with ❤️
+</footer>
+
+</body>
+</html>
+
