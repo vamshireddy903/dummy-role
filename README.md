@@ -4,6 +4,7 @@ I've created ansible dummy role to install the apache2 and copying some files
 =======
 Role Name
 =========
+test
 
 A brief description of the role goes here.
 
